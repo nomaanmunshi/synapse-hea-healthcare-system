@@ -1,3 +1,4 @@
+import { DEMO_MODE } from "../api/demo";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api } from "../api/client";
 import { Button, Card, Input } from "../components/ui";
@@ -47,7 +48,7 @@ export function AdminPage() {
     {message && <p className="mt-4 rounded-xl bg-cyan-50 p-3 text-sm text-cyan-900">{message}</p>}
     <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{Object.entries(report).map(([k, v]) => <Card key={k}><p className="text-xs uppercase tracking-wide text-slate-500">{human(k)}</p><p className="mt-2 text-2xl font-black">{typeof v === "number" ? v.toLocaleString() : String(v)}</p></Card>)}</div>
     <div className="mt-6 grid gap-6 xl:grid-cols-2">
-      <Card><h2 className="font-bold">Create department</h2><form onSubmit={createDepartment} className="mt-4 space-y-3"><Input name="code" placeholder="Code, e.g. ORTH" required /><Input name="name" placeholder="Department name" required /><Input name="description" placeholder="Description" /><Button className="w-full">Create department</Button></form>
+      <Card><h2 className="font-bold">Create department</h2><fieldset disabled={DEMO_MODE}><form onSubmit={createDepartment} className="mt-4 space-y-3"><Input name="code" placeholder="Code, e.g. ORTH" required /><Input name="name" placeholder="Department name" required /><Input name="description" placeholder="Description" /><Button className="w-full">Create department</Button></form></fieldset>
         <div className="mt-5 space-y-2">{departments.map((d) => <div key={d.id} className="rounded-xl bg-slate-50 p-3"><p className="font-semibold">{d.name}</p><p className="text-sm text-slate-500">{d.code} · {d.description}</p></div>)}</div></Card>
       <Card className="overflow-x-auto"><h2 className="mb-4 font-bold">Users</h2><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-2">Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead><tbody>{users.map((u) => <tr key={u.id} className="border-b last:border-0"><td className="py-3">{u.firstName} {u.lastName}</td><td>{u.email}</td><td>{u.role}</td><td>{u.status}</td></tr>)}</tbody></table></Card>
     </div>

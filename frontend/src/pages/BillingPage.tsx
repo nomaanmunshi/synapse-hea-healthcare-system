@@ -1,3 +1,4 @@
+import { DEMO_MODE } from "../api/demo";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api, apiBlob, saveBlob } from "../api/client";
 import { useAuth } from "../auth/auth-context";
@@ -62,7 +63,7 @@ export function BillingPage() {
     {message && <p className="mt-4 rounded-xl bg-cyan-50 p-3 text-sm text-cyan-900">{message}</p>}
     {user?.role === "ADMIN" && <Card className="mt-6">
       <h2 className="font-bold">Create invoice</h2>
-      <form onSubmit={create} className="mt-4 grid gap-3 md:grid-cols-3">
+      <fieldset disabled={DEMO_MODE}><form onSubmit={create} className="mt-4 grid gap-3 md:grid-cols-3">
         <select name="patientId" required className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 md:col-span-2">
           <option value="">Select patient</option>
           {patients.map((p) => <option key={p.id} value={p.id}>{p.name} — {p.email}</option>)}
@@ -75,7 +76,7 @@ export function BillingPage() {
         <Input name="discountAmount" type="number" min="0" step="0.01" defaultValue="0" />
         <Input name="notes" placeholder="Internal or patient-facing note" />
         <Button className="md:col-span-3">Create draft invoice</Button>
-      </form>
+      </form></fieldset>
     </Card>}
     <div className="mt-6 space-y-4">
       {invoices.length === 0 && <Empty>No invoices yet.</Empty>}
@@ -89,10 +90,10 @@ export function BillingPage() {
           {invoice.items.map((item) => <div key={item.id} className="flex justify-between py-2"><span>{item.description} × {item.quantity}</span><span>{invoice.currency} {Number(item.lineTotal).toFixed(2)}</span></div>)}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button type="button" onClick={() => void download(invoice)}>Download PDF</Button>
-          {user?.role === "ADMIN" && invoice.status === "DRAFT" && <Button type="button" onClick={() => void changeStatus(invoice.id, "ISSUED")}>Issue</Button>}
-          {user?.role === "ADMIN" && (invoice.status === "ISSUED" || invoice.status === "OVERDUE") && <Button type="button" onClick={() => void changeStatus(invoice.id, "PAID")}>Mark paid</Button>}
-          {user?.role === "ADMIN" && invoice.status !== "PAID" && invoice.status !== "CANCELLED" && <button className="rounded-xl border px-4 py-2 text-sm" onClick={() => void changeStatus(invoice.id, "CANCELLED")}>Cancel</button>}
+          <Button disabled={DEMO_MODE} type="button" onClick={() => void download(invoice)}>Download PDF</Button>
+          {user?.role === "ADMIN" && invoice.status === "DRAFT" && <Button disabled={DEMO_MODE} type="button" onClick={() => void changeStatus(invoice.id, "ISSUED")}>Issue</Button>}
+          {user?.role === "ADMIN" && (invoice.status === "ISSUED" || invoice.status === "OVERDUE") && <Button disabled={DEMO_MODE} type="button" onClick={() => void changeStatus(invoice.id, "PAID")}>Mark paid</Button>}
+          {user?.role === "ADMIN" && invoice.status !== "PAID" && invoice.status !== "CANCELLED" && <button disabled={DEMO_MODE} className="rounded-xl border px-4 py-2 text-sm" onClick={() => void changeStatus(invoice.id, "CANCELLED")}>Cancel</button>}
         </div>
       </Card>)}
     </div>

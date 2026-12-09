@@ -1,3 +1,4 @@
+import { DEMO_MODE } from "../api/demo";
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../api/client";
 import { Button, Card, Input } from "../components/ui";
@@ -33,7 +34,7 @@ export function ProfilePage() {
     <div>
       <h1 className="text-3xl font-black">Profile</h1>
       <Card className="mt-6">
-        <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+        <fieldset disabled={DEMO_MODE}><form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
           <label>
             First name
             <Input name="firstName" defaultValue={p.firstName} />
@@ -70,7 +71,7 @@ export function ProfilePage() {
             value={p.patient?.emergencyContact ?? ""}
           />
           <Button className="sm:col-span-2">Save changes</Button>
-        </form>
+        </form></fieldset>
       </Card>
     </div>
   );

@@ -1,10 +1,11 @@
+import { DEMO_MODE } from "../api/demo";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, HeartPulse, LockKeyhole, ShieldCheck } from "lucide-react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/auth-context";
 import { Button, Card, Input } from "../components/ui";
 
-const previewOnly = import.meta.env.VITE_GITHUB_PAGES === "true" && !import.meta.env.VITE_API_BASE_URL;
+const previewOnly = DEMO_MODE;
 
 export function LoginPage() {
   const { user, login } = useAuth();
@@ -19,6 +20,13 @@ export function LoginPage() {
     catch (x) { setError(x instanceof Error ? x.message : "Login failed"); }
   }
   return <AuthShell title="Welcome back" subtitle="Sign in to your Synapse HEA workspace." footer={<Link to="/register" className="font-semibold text-teal-800 hover:underline">Create a patient account</Link>}>
+    {previewOnly && <div className="mb-6 grid gap-3">
+      {(["Admin", "Doctor", "Patient"] as const).map((role) => <Button key={role} type="button" onClick={async () => {
+        try { await login(`${role.toLowerCase()}@demo.example`, "demo"); nav("/app"); }
+        catch (x) { setError(x instanceof Error ? x.message : "Could not open demo"); }
+      }}>Open {role.toLowerCase()} demo</Button>)}
+      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+    </div>}
     <form onSubmit={submit} className="space-y-5">
       <fieldset disabled={previewOnly} className="space-y-5 disabled:opacity-60">
         <label>Email address<Input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
@@ -70,7 +78,7 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
           <span className="grid size-11 place-items-center rounded-xl bg-teal-50 text-teal-800"><LockKeyhole size={21} aria-hidden="true" /></span>
           <h1 className="mt-6 text-3xl font-semibold tracking-[-.04em] text-slate-950">{title}</h1>
           <p className="mb-8 mt-2 text-sm leading-6 text-slate-600">{subtitle}</p>
-          {previewOnly && <div role="status" className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">Static preview: authentication is unavailable until the backend is securely hosted and connected.</div>}
+          {previewOnly && <div role="status" className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">Explore the app without an account. Choose a demo workspace on the sign-in page. All data is fictional; this preview is read-only.</div>}
           {children}
           <div className="mt-7 border-t border-slate-100 pt-6 text-center text-sm text-slate-600">{footer}</div>
         </Card>

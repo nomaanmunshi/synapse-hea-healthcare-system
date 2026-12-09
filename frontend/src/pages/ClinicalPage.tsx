@@ -1,3 +1,4 @@
+import { DEMO_MODE } from "../api/demo";
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../api/client";
 import { Button, Card, Input } from "../components/ui";
@@ -73,7 +74,7 @@ export function ClinicalPage() {
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
         <Card>
           <h2 className="font-bold">New medical record</h2>
-          <form onSubmit={record} className="mt-4 space-y-3">
+          <fieldset disabled={DEMO_MODE}><form onSubmit={record} className="mt-4 space-y-3">
             <PatientSelect patients={patients} />
             <Input name="diagnosis" placeholder="Diagnosis" required />
             <Input name="treatment" placeholder="Treatment" />
@@ -84,11 +85,11 @@ export function ClinicalPage() {
               className="min-h-28 w-full rounded-xl border border-slate-200 p-3"
             />
             <Button className="w-full">Save medical record</Button>
-          </form>
+          </form></fieldset>
         </Card>
         <Card>
           <h2 className="font-bold">Urgent-case prioritization</h2>
-          <form onSubmit={urgent} className="mt-4 grid gap-3 sm:grid-cols-2">
+          <fieldset disabled={DEMO_MODE}><form onSubmit={urgent} className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <PatientSelect patients={patients} />
             </div>
@@ -118,7 +119,7 @@ export function ClinicalPage() {
             />
             <Input name="reason" placeholder="Reason / symptoms" required />
             <Button className="sm:col-span-2">Assess and save</Button>
-          </form>
+          </form></fieldset>
         </Card>
       </div>
     </div>

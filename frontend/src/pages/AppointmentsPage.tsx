@@ -1,3 +1,4 @@
+import { DEMO_MODE } from "../api/demo";
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../api/client";
 import { useAuth } from "../auth/auth-context";
@@ -52,7 +53,7 @@ export function AppointmentsPage() {
       {user?.role === "PATIENT" && (
         <Card className="mt-6">
           <h2 className="font-bold">Book an appointment</h2>
-          <form onSubmit={submit} className="mt-4 grid gap-3 md:grid-cols-4">
+          <fieldset disabled={DEMO_MODE}><form onSubmit={submit} className="mt-4 grid gap-3 md:grid-cols-4">
             <select
               name="doctorId"
               required
@@ -68,7 +69,7 @@ export function AppointmentsPage() {
             <Input name="startAt" type="datetime-local" required />
             <Input name="reason" placeholder="Reason" required />
             <Button>Book</Button>
-          </form>
+          </form></fieldset>
         </Card>
       )}
       {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
@@ -93,10 +94,11 @@ export function AppointmentsPage() {
               a.status !== "COMPLETED" &&
               a.status !== "CANCELLED" && (
                 <div className="mt-4 flex gap-2">
-                  <Button onClick={() => void status(a.id, "CONFIRMED")}>
+                  <Button disabled={DEMO_MODE} onClick={() => void status(a.id, "CONFIRMED")}>
                     Confirm
                   </Button>
                   <Button
+                    disabled={DEMO_MODE}
                     onClick={() => void status(a.id, "COMPLETED")}
                     className="bg-cyan-700"
                   >
