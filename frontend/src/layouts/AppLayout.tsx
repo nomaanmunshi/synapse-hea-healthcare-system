@@ -1,3 +1,4 @@
+import { DEMO_MODE } from "../api/demo";
 import {
   Activity, Bell, CalendarDays, ClipboardPlus, Clock3, FileHeart, FolderOpen,
   HeartPulse, LayoutDashboard, LogOut, Pill, Search, Stethoscope, UserRound,
@@ -69,7 +70,7 @@ export function AppLayout() {
           </nav>
           <div className="mt-5 hidden rounded-2xl border border-slate-200 bg-white p-5 lg:block"><Activity size={20} className="text-teal-800" aria-hidden="true" /><p className="mt-3 text-sm font-semibold">Synapse HEA</p><p className="mt-1 text-xs leading-5 text-slate-500">Educational software project. Never enter real patient information.</p></div>
         </aside>
-        <main id="content" className="min-w-0 pb-12"><Outlet /></main>
+        <main id="content" className="min-w-0 pb-12">{DEMO_MODE && <div role="status" className="mb-6 rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900">Demo workspace · Fictional sample data · Read-only. Log out to switch between admin, doctor and patient views.</div>}<Outlet /></main>
       </div>
     </div>
   );
