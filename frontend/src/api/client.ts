@@ -1,3 +1,4 @@
+import { DEMO_MODE, demoApi } from "./demo";
 import type { SessionResponse } from "../types";
 const BASE = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
 let accessToken: string | null = null;
@@ -45,6 +46,7 @@ export async function api<T>(
   options: RequestInit = {},
   retry = true,
 ): Promise<T> {
+  if (DEMO_MODE) return demoApi<T>(path, options);
   const response = await request(path, options, retry);
   if (!response.ok) {
     const body = await response
